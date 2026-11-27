@@ -1,0 +1,117 @@
+{
+  "parameters": {
+    "T_seconds": 3.0,
+    "N_bytes": 4194304
+  },
+  "owners": {
+    "reference": {
+      "C-01": "pass",
+      "C-02": "pass",
+      "C-03": "pass",
+      "C-04": "pass",
+      "C-05": "pass",
+      "C-06": "pass",
+      "C-07": "pass",
+      "C-08": "pass",
+      "C-09": "pass",
+      "C-10": "pass",
+      "C-11": "pass",
+      "C-12": "pass"
+    },
+    "xclip": {
+      "C-01": "FAIL (no single nonzero time)",
+      "C-02": "FAIL (not listed: TIMESTAMP, MULTIPLE)",
+      "C-03": "pass",
+      "C-04": "FAIL (unknown target gave ok)",
+      "C-05": "FAIL (supported item not delivered)",
+      "C-06": "pass",
+      "C-07": "not applicable",
+      "C-08": "pass",
+      "C-09": "pass",
+      "C-10": "pass",
+      "C-11": "FAIL (second reader: timeout)",
+      "C-12": "FAIL (after a reader vanished: refused)"
+    },
+    "xsel": {
+      "C-01": "pass",
+      "C-02": "pass",
+      "C-03": "FAIL (listed target INCR refused)",
+      "C-04": "pass",
+      "C-05": "FAIL (failed item not marked None)",
+      "C-06": "pass",
+      "C-07": "not applicable",
+      "C-08": "pass",
+      "C-09": "FAIL (old transfer abandoned: timeout)",
+      "C-10": "pass",
+      "C-11": "pass",
+      "C-12": "FAIL (after a reader vanished: refused)"
+    }
+  },
+  "requestors": {
+    "reference": {
+      "R-01": "pass (ok, 4194304 of 4194304 bytes)",
+      "R-02": "pass (timeout, 65536 of 4194304 bytes)",
+      "R-03": "pass (truncated, 65536 of 4194304 bytes)"
+    },
+    "xclip": {
+      "R-01": "pass (exit 0, 4194304 of 4194304 bytes)",
+      "R-02": "FAIL (no termination within 12s)",
+      "R-03": "FAIL (success reported: exit 0, 65536 of 4194304 bytes)"
+    },
+    "xsel": {
+      "R-01": "pass (exit 0, 4194304 of 4194304 bytes)",
+      "R-02": "FAIL (no termination within 12s)",
+      "R-03": "FAIL (success reported: exit 0, 65536 of 4194304 bytes)"
+    }
+  },
+  "mutants": {
+    "no-timestamp": {
+      "test": "C-01",
+      "verdict": "FAIL (TIMESTAMP refused)"
+    },
+    "omit-multiple": {
+      "test": "C-02",
+      "verdict": "FAIL (not listed: MULTIPLE)"
+    },
+    "advertise-unsupported": {
+      "test": "C-03",
+      "verdict": "FAIL (listed target image/png refused)"
+    },
+    "accept-unknown": {
+      "test": "C-04",
+      "verdict": "FAIL (unknown target gave ok)"
+    },
+    "multiple-all-or-nothing": {
+      "test": "C-05",
+      "verdict": "FAIL (MULTIPLE refused)"
+    },
+    "normalize": {
+      "test": "C-06",
+      "verdict": "FAIL (bytes differ from the copied bytes)"
+    },
+    "disagree": {
+      "test": "C-07",
+      "verdict": "FAIL (representations differ)"
+    },
+    "truncate-early": {
+      "test": "C-08",
+      "verdict": "FAIL (truncated after 65536 bytes)"
+    },
+    "mix-epochs": {
+      "test": "C-09",
+      "verdict": "FAIL (old transfer mixed or short)"
+    },
+    "drop-on-clear": {
+      "test": "C-09",
+      "verdict": "FAIL (old transfer abandoned: timeout)"
+    },
+    "serial-only": {
+      "test": "C-11",
+      "verdict": "FAIL (second reader: timeout)"
+    },
+    "exit-on-vanish": {
+      "test": "C-12",
+      "verdict": "FAIL (after a reader vanished: refused)"
+    }
+  }
+}

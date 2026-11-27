@@ -1,3 +1,17 @@
+# Computation
+
+[Fluency and Feasibility](https://standardgalactic.github.io/computation/interfaces/fluency-and-feasibility.pdf)
+
+* [The Real Bottleneck in Modern Computing](https://standardgalactic.github.io/computation/interfaces/)
+
+[Confidence Is Not Certification](https://standardgalactic.github.io/computation/epistemology/Confidence_Is_Not_Certification.pdf)
+
+* [Audio Overview](https://standardgalactic.github.io/computation/epistemology/)
+
+[Obligations of an Operating System](https://standardgalactic.github.io/computation/operating-systems/obligations_of_an_operating_system.pdf)
+
+* [The Mathematical Contracts of Operating Systems](https://standardgalactic.github.io/computation/operating-systems/)
+
 [The Architecture of Continuity](https://standardgalactic.github.io/computation/architecture_of_continuity.pdf)
 
 [Magnificant Monotony](https://standardgalactic.github.io/computation/magnificent_monotony.pdf)
